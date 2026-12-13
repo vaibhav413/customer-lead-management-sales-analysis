@@ -1,108 +1,145 @@
 # Customer Lead Management and Sales Analysis
 
-A responsive CRM-style dashboard built with **HTML, CSS and JavaScript**. It helps a training institute or small sales team record customer enquiries, track follow-ups, monitor the sales pipeline and understand conversion performance.
+## Project Overview
+
+Customer Lead Management and Sales Analysis is a web-based CRM dashboard designed to help businesses and training institutes manage customer enquiries, track sales leads, monitor follow-ups, and analyze sales performance.
+
+This project provides a simple and user-friendly interface to organize customer information, manage the sales pipeline, and understand business performance through interactive dashboards and reports.
+
+## Live Demo
+
+🌐 **Website:** https://vaibhav413.github.io/customer-lead-management-sales-analysis/
+
+💻 **GitHub Repository:** https://github.com/vaibhav413/customer-lead-management-sales-analysis
 
 ## Features
 
-- Dashboard with total leads, interested leads, converted leads, pending follow-ups and conversion rate.
-- Lead management: add, edit, delete, search and filter customer records.
-- Sales pipeline with stages: New, Interested, Qualified, Proposal, Negotiation, Converted and Lost.
-- Reports and charts for lead status, sources, courses and monthly lead activity.
-- Lead source performance table and CSV export.
-- Sample data to explore the dashboard immediately.
-- Browser `localStorage` persistence: changes remain in the same browser on the same device.
-- Responsive layout for desktop, tablet and mobile.
+### 1. Dashboard
+- Displays total customer leads.
+- Shows interested and converted leads.
+- Tracks pending follow-ups.
+- Calculates the overall conversion rate.
+- Provides an overview of sales performance.
 
-## Project structure
+### 2. Lead Management
+- Add new customer leads.
+- Edit existing customer information.
+- Delete customer records.
+- Search leads by name, course, or contact.
+- Filter leads based on their status.
+- Export customer records as CSV files.
+
+### 3. Sales Pipeline
+- Track leads throughout the sales process.
+- Manage different lead stages:
+  - New
+  - Interested
+  - Qualified
+  - Proposal
+  - Negotiation
+  - Converted
+  - Lost
+
+### 4. Sales Reports
+- View monthly lead trends.
+- Analyze conversion performance.
+- Monitor lost and converted leads.
+- Understand customer enquiry patterns.
+
+### 5. Lead Source Analysis
+- Track where customer enquiries originate.
+- Compare lead sources.
+- Analyze conversions from different sources.
+- View source-wise sales performance.
+
+### 6. Data Management
+- Stores customer information using browser Local Storage.
+- Preserves changes in the same browser and device.
+- Provides an option to restore sample data.
+- Allows users to delete all stored lead information.
+
+### 7. Responsive Design
+- Simple and user-friendly dashboard.
+- Supports desktop, tablet, and mobile screens.
+
+## Technologies Used
+
+- **HTML5:** Used to create the structure of the website.
+- **CSS3:** Used for styling and responsive design.
+- **JavaScript:** Used to implement application functionality, calculations, search, filters, and data management.
+- **Browser Local Storage:** Used to store customer lead information locally.
+- **GitHub:** Used for source code management.
+- **GitHub Pages:** Used to host and deploy the website.
+
+## Project Structure
 
 ```text
 customer-lead-management-sales-analysis/
-├── index.html       # Dashboard layout and pages
-├── style.css        # Responsive dashboard styling
-├── script.js        # Sample data, CRUD, filters, charts and CSV export
-└── README.md        # Project documentation
+│
+├── index.html
+├── style.css
+├── script.js
+└── README.md
 ```
 
-## Run locally
+## How to Run the Project Locally
 
-1. Download or clone this repository.
-2. Open the folder in Visual Studio Code.
-3. Install the **Live Server** extension (optional).
-4. Right-click `index.html` and select **Open with Live Server**.
-5. The dashboard opens in your browser.
+1. Download or clone the repository.
+2. Open the project folder in Visual Studio Code.
+3. Install the Live Server extension.
+4. Right-click on `index.html`.
+5. Select **Open with Live Server**.
+6. The website will open in your browser.
 
-You can also double-click `index.html` to open it, although Live Server is recommended while editing.
+You can also open `index.html` directly in your browser.
 
-## Deploy using GitHub Pages (free for a public repository)
+## Deployment Using GitHub Pages
 
-1. Sign in to [GitHub](https://github.com/).
-2. Create a new repository named `customer-lead-management-sales-analysis`.
-3. Keep it Public if you want to use GitHub Pages on the free plan.
-4. Upload `index.html`, `style.css`, `script.js` and `README.md` to the repository's root folder.
-5. Open the repository **Settings**.
-6. Select **Pages** from the left sidebar.
-7. Under **Build and deployment**, choose **Deploy from a branch**.
-8. Select branch **main** and folder **/(root)**, then click **Save**.
-9. Wait for GitHub Pages to publish. Refresh the Pages settings page and open the published URL shown there. It will usually look like:
-   `https://YOUR-USERNAME.github.io/customer-lead-management-sales-analysis/`
+This project is deployed using GitHub Pages.
 
-Every time you push changes to the selected branch, GitHub Pages republishes the site.
+Steps followed:
 
-## Push updates from VS Code
+1. Created a repository on GitHub.
+2. Uploaded the project files.
+3. Opened the repository settings.
+4. Selected **Pages** from the sidebar.
+5. Selected `main` as the publishing branch.
+6. Selected `/(root)` as the folder.
+7. Clicked Save.
+8. GitHub Pages published the website.
 
-Open the project folder in VS Code, then use Terminal:
+### Deployed Website
 
-```bash
-git init
-git add .
-git commit -m "Initial customer lead management project"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/customer-lead-management-sales-analysis.git
-git push -u origin main
-```
+https://vaibhav413.github.io/customer-lead-management-sales-analysis/
 
-For later updates:
+## How the Project Works
 
-```bash
-git add .
-git commit -m "Update CRM dashboard"
-git push
-```
+1. The user opens the Customer Lead Management dashboard.
+2. The dashboard displays customer and sales information.
+3. The user can add new customer enquiries through the lead form.
+4. Customer details are stored in browser Local Storage.
+5. Users can search, edit, filter, and delete customer records.
+6. The application updates dashboard statistics based on the available lead information.
+7. Sales reports and lead source analysis help understand business performance.
+8. Users can export lead information in CSV format.
 
-If the repository already contains files and is already connected to Git, do not repeat `git init` or `git remote add origin`.
+## Future Enhancements
 
-## How the project works
+- Backend integration using Python or Node.js.
+- Database integration using MySQL or MongoDB.
+- User authentication and role-based access.
+- Cloud database storage.
+- Advanced sales analytics and reporting.
+- Automated customer follow-up reminders.
 
-1. The user opens the dashboard and reviews the KPI cards and charts.
-2. The user selects **Add new lead** and enters customer name, contact, interested course, lead source, status, follow-up date, assigned person and estimated value.
-3. JavaScript validates the required fields and saves the record in the browser's local storage.
-4. The dashboard recalculates lead totals, interested and converted counts, pending follow-ups and conversion percentage.
-5. The lead appears in the CRM table and in the matching sales-pipeline stage.
-6. The user can search, filter, edit or delete records and export the lead list as a CSV file for Excel.
+## Note
 
-**Conversion rate formula**
+This project is a frontend-based demonstration application. Customer data is stored locally in the browser. GitHub Pages hosts the website interface and does not provide a backend database or user authentication.
 
-`Conversion Rate = (Number of Converted Leads / Total Leads) × 100`
+## Author
 
-## Important limitations
+**Vaibhav**
 
-This is a front-end demonstration project. GitHub Pages serves static files; it does not provide a database, secure login or shared multi-user storage. Data is stored only in the browser's local storage. It will not automatically sync between different browsers or devices, and clearing browser data can remove saved leads. For a production CRM, add a backend API, database, authentication, authorization and server-side validation.
+## License
 
-The charts use Chart.js from a CDN, so an internet connection is needed for chart rendering. Google Fonts is also loaded online.
-
-## Technologies
-
-- HTML5
-- CSS3 (Grid, Flexbox and responsive media queries)
-- JavaScript (DOM manipulation, array methods, localStorage, CSV Blob download)
-- Chart.js
-- Git and GitHub Pages
-
-## Resume description
-
-**Customer Lead Management and Sales Analysis | HTML, CSS, JavaScript, Chart.js**
-
-- Developed a responsive CRM dashboard to manage customer enquiries, track lead status and organize follow-up activities.
-- Implemented add, edit, delete, search and filter operations with browser local storage for lead record persistence.
-- Created interactive sales analytics charts to visualize lead distribution, lead sources, course interest and conversion performance.
-- Added KPI calculations and CSV export to support basic sales reporting and data analysis.
+This project is created for educational and learning purposes.
