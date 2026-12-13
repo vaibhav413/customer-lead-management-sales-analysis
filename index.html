@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Customer Lead Management and Sales Analysis dashboard" />
+  <title>LeadNova | Customer Lead Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">L</span><span>LEADNOVA</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav>
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="leads"><span>◉</span> Leads <b id="navLeadCount">0</b></button>
+        <button class="nav-link" data-page="pipeline"><span>▥</span> Sales Pipeline</button>
+        <div class="nav-section">ANALYTICS</div>
+        <button class="nav-link" data-page="reports"><span>▤</span> Sales Reports</button>
+        <button class="nav-link" data-page="sources"><span>⌁</span> Lead Sources</button>
+        <div class="nav-section">MANAGE</div>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">?</div><strong>Need help?</strong><p>Learn how to manage your leads.</p><a href="#guide">View quick guide →</a></div>
+        <div class="profile"><div class="avatar">AD</div><div><strong>Admin User</strong><small>Administrator</small></div><span class="profile-dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbPage">Dashboard</strong></div>
+        <div class="top-actions"><span class="live-dot"></span><span class="top-status">All changes saved</span><button class="icon-btn" title="Notifications">♧</button><div class="avatar small">AD</div></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading">
+          <div><p class="eyebrow">OVERVIEW</p><h1>Sales Dashboard</h1><p class="subheading">Track your leads, monitor performance and grow your sales.</p></div>
+          <div class="heading-actions"><button class="btn btn-light" id="exportBtn">↓ Export CSV</button><button class="btn btn-primary" id="addLeadTop">＋ Add new lead</button></div>
+        </div>
+        <div class="filter-strip"><span>Showing overview for</span><select id="dashboardPeriod"><option value="all">All time</option><option value="month">This month</option></select><span class="updated">Last updated just now</span></div>
+        <div class="kpi-grid">
+          <article class="kpi-card"><div class="kpi-top"><span>Total Leads</span><span class="kpi-icon teal">♙</span></div><div class="kpi-value" id="totalLeads">0</div><div class="kpi-foot"><span class="positive">↗ Active records</span><span>in your CRM</span></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Interested</span><span class="kpi-icon blue">◎</span></div><div class="kpi-value" id="interestedLeads">0</div><div class="kpi-foot"><span>Potential customers</span></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Converted</span><span class="kpi-icon green">✓</span></div><div class="kpi-value" id="convertedLeads">0</div><div class="kpi-foot"><span class="positive">Successful enrollments</span></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Pending Follow-ups</span><span class="kpi-icon orange">◷</span></div><div class="kpi-value" id="pendingLeads">0</div><div class="kpi-foot"><span>Require attention</span></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Conversion Rate</span><span class="kpi-icon purple">％</span></div><div class="kpi-value" id="conversionRate">0%</div><div class="kpi-foot"><span>Converted / total leads</span></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel panel-wide"><div class="panel-heading"><div><h2>Sales Overview</h2><p>Lead activity and conversion performance</p></div><span class="tag">Lead status</span></div><div class="chart-wrap"><canvas id="overviewChart"></canvas></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Lead Status</h2><p>Distribution by current stage</p></div></div><div class="donut-wrap"><canvas id="statusChart"></canvas><div class="donut-center"><strong id="donutTotal">0</strong><span>Total leads</span></div></div><div class="legend" id="statusLegend"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Lead Sources</h2><p>Where your leads come from</p></div><a href="#" class="text-link" data-go="sources">View details →</a></div><div class="chart-wrap short"><canvas id="sourceChart"></canvas></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Top Interested Courses</h2><p>Most requested courses</p></div></div><div class="chart-wrap short"><canvas id="courseChart"></canvas></div></article>
+          <article class="panel panel-wide"><div class="panel-heading"><div><h2>Recent Leads</h2><p>Latest customer enquiries added to your CRM</p></div><a href="#" class="text-link" data-go="leads">View all leads →</a></div><div class="table-scroll"><table><thead><tr><th>Customer</th><th>Interested course</th><th>Source</th><th>Status</th><th>Follow-up</th></tr></thead><tbody id="recentTable"></tbody></table></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-leads">
+        <div class="page-heading"><div><p class="eyebrow">CUSTOMER RELATIONSHIP MANAGEMENT</p><h1>Lead Management</h1><p class="subheading">Organize customer enquiries and never miss a follow-up.</p></div><div class="heading-actions"><button class="btn btn-light" id="exportLeads">↓ Export CSV</button><button class="btn btn-primary" id="addLeadBtn">＋ Add new lead</button></div></div>
+        <div class="panel leads-panel">
+          <div class="toolbar"><div class="search-box">⌕ <input id="searchInput" placeholder="Search name, course or contact..." /></div><select id="statusFilter"><option value="">All statuses</option><option>New</option><option>Interested</option><option>Qualified</option><option>Proposal</option><option>Negotiation</option><option>Converted</option><option>Lost</option></select><select id="sourceFilter"><option value="">All sources</option><option>Instagram</option><option>Facebook</option><option>Website</option><option>Referral</option><option>LinkedIn</option><option>Walk-in</option></select></div>
+          <div class="table-scroll"><table><thead><tr><th>Customer</th><th>Contact</th><th>Course</th><th>Lead source</th><th>Status</th><th>Follow-up date</th><th>Conversion</th><th>Actions</th></tr></thead><tbody id="leadsTable"></tbody></table></div>
+          <div class="table-footer"><span id="tableCount">0 leads</span><span>Data is saved in this browser</span></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-pipeline">
+        <div class="page-heading"><div><p class="eyebrow">SALES PROCESS</p><h1>Sales Pipeline</h1><p class="subheading">See how customers move from enquiry to conversion.</p></div><button class="btn btn-primary" id="pipelineAdd">＋ Add new lead</button></div>
+        <div class="pipeline-grid" id="pipelineGrid"></div>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="page-heading"><div><p class="eyebrow">PERFORMANCE</p><h1>Sales Reports</h1><p class="subheading">Understand conversion performance and customer trends.</p></div><button class="btn btn-light" id="reportExport">↓ Export CSV</button></div>
+        <div class="kpi-grid report-kpis"><article class="kpi-card"><div class="kpi-top"><span>Conversion Rate</span><span class="kpi-icon purple">％</span></div><div class="kpi-value" id="reportRate">0%</div><div class="kpi-foot">Overall performance</div></article><article class="kpi-card"><div class="kpi-top"><span>Open Opportunities</span><span class="kpi-icon orange">◷</span></div><div class="kpi-value" id="openOpps">0</div><div class="kpi-foot">Not yet converted or lost</div></article><article class="kpi-card"><div class="kpi-top"><span>Lost Leads</span><span class="kpi-icon red">×</span></div><div class="kpi-value" id="lostLeads">0</div><div class="kpi-foot">Closed without conversion</div></article></div>
+        <div class="dashboard-grid"><article class="panel"><div class="panel-heading"><div><h2>Monthly Lead Trend</h2><p>Leads added by month</p></div></div><div class="chart-wrap"><canvas id="monthlyChart"></canvas></div></article><article class="panel"><div class="panel-heading"><div><h2>Conversion by Source</h2><p>Converted leads for each channel</p></div></div><div class="chart-wrap"><canvas id="conversionSourceChart"></canvas></div></article></div>
+      </section>
+
+      <section class="page" id="page-sources">
+        <div class="page-heading"><div><p class="eyebrow">ACQUISITION</p><h1>Lead Sources</h1><p class="subheading">Compare the channels that bring customers to your business.</p></div></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Source performance</h2><p>Lead count and conversions by channel</p></div></div><div class="table-scroll"><table><thead><tr><th>Source</th><th>Total leads</th><th>Converted</th><th>Conversion rate</th></tr></thead><tbody id="sourceTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p class="subheading">Manage your CRM workspace and sample data.</p></div></div>
+        <div class="settings-grid"><article class="panel"><h2>Workspace details</h2><p class="muted">Basic information shown in your dashboard.</p><label>Workspace name<input value="LeadNova Sales Workspace" disabled></label><label>Account role<input value="Administrator" disabled></label><label>Storage<input value="Browser local storage" disabled></label></article><article class="panel"><h2>Data management</h2><p class="muted">Your leads are stored locally in the browser for this demo.</p><button class="btn btn-light full-btn" id="resetData">Restore sample data</button><button class="btn btn-danger full-btn" id="clearData">Delete all lead data</button><p class="small-note">Note: GitHub Pages hosts the interface only. This demo does not use a cloud database or user authentication.</p></article></div>
+      </section>
+      <footer>© 2026 LeadNova CRM · Customer Lead Management & Sales Analysis <span>Built with HTML, CSS & JavaScript</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="leadModal">
+    <div class="modal">
+      <div class="modal-head"><div><p class="eyebrow">CUSTOMER RECORD</p><h2 id="modalTitle">Add new lead</h2></div><button class="close-btn" id="closeModal">×</button></div>
+      <form id="leadForm">
+        <input type="hidden" id="leadId">
+        <div class="form-grid">
+          <label>Customer name *<input id="customerName" required placeholder="e.g. Rahul Sharma"></label>
+          <label>Contact number *<input id="contact" required placeholder="e.g. 9876543210"></label>
+          <label>Interested course<select id="course"><option>Python</option><option>Java</option><option>Data Analytics</option><option>Web Development</option><option>Cloud Computing</option><option>Machine Learning</option><option>Other</option></select></label>
+          <label>Lead source<select id="source"><option>Instagram</option><option>Facebook</option><option>Website</option><option>Referral</option><option>LinkedIn</option><option>Walk-in</option></select></label>
+          <label>Status<select id="status"><option>New</option><option>Interested</option><option>Qualified</option><option>Proposal</option><option>Negotiation</option><option>Converted</option><option>Lost</option></select></label>
+          <label>Follow-up date<input id="followUp" type="date"></label>
+          <label>Assigned to<input id="assignedTo" placeholder="e.g. Admin User"></label>
+          <label>Estimated value (₹)<input id="value" type="number" min="0" placeholder="e.g. 15000"></label>
+        </div>
+        <label>Notes<textarea id="notes" rows="3" placeholder="Add enquiry details or follow-up notes..."></textarea></label>
+        <div class="modal-actions"><button type="button" class="btn btn-light" id="cancelModal">Cancel</button><button class="btn btn-primary" type="submit">Save lead</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
